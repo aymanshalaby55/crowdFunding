@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Pledges - CrowdFund</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        Crowd<span>Fund</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="my-campaigns.html">📁 My Campaigns</a></li>
+        <li><a href="create-campaign.html">➕ Create Campaign</a></li>
+        <li><a href="my-pledges.html" class="active">💰 My Pledges</a></li>
+        <li><a href="../index.html">🏠 Browse Campaigns</a></li>
+        <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">My Pledges</h1>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon accent">💰</div>
+          <div class="stat-info">
+            <h3 id="total-pledged">$0</h3>
+            <p>Total Pledged</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon primary">🎯</div>
+          <div class="stat-info">
+            <h3 id="total-campaigns">0</h3>
+            <p>Campaigns Supported</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pledges Table -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3>Pledge History</h3>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Campaign Status</th>
+            </tr>
+          </thead>
+          <tbody id="pledges-table">
+            <tr>
+              <td colspan="4" class="text-center">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="no-pledges" class="text-center mt-3 hidden">
+        <p>You haven't made any pledges yet.</p>
+        <a href="../index.html" class="btn btn-primary mt-1">Browse Campaigns</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/user.js"></script>
+</body>
+</html>

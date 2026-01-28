@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CrowdFund</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        Crowd<span>Fund</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+        <li><a href="my-campaigns.html">📁 My Campaigns</a></li>
+        <li><a href="create-campaign.html">➕ Create Campaign</a></li>
+        <li><a href="my-pledges.html">💰 My Pledges</a></li>
+        <li><a href="../index.html">🏠 Browse Campaigns</a></li>
+        <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Welcome, <span id="user-name">User</span>!</h1>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon primary">📁</div>
+          <div class="stat-info">
+            <h3 id="stat-campaigns">0</h3>
+            <p>My Campaigns</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon accent">💰</div>
+          <div class="stat-info">
+            <h3 id="stat-raised">$0</h3>
+            <p>Total Raised</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon success">🎯</div>
+          <div class="stat-info">
+            <h3 id="stat-pledges">0</h3>
+            <p>Pledges Made</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon warning">💵</div>
+          <div class="stat-info">
+            <h3 id="stat-contributed">$0</h3>
+            <p>Total Contributed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Campaigns -->
+      <div class="table-container mt-2">
+        <div class="table-header">
+          <h3>My Recent Campaigns</h3>
+          <a href="create-campaign.html" class="btn btn-primary btn-sm">+ New Campaign</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Goal</th>
+              <th>Raised</th>
+              <th>Status</th>
+              <th>Deadline</th>
+            </tr>
+          </thead>
+          <tbody id="campaigns-table">
+            <tr>
+              <td colspan="5" class="text-center">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Recent Pledges -->
+      <div class="table-container mt-2">
+        <div class="table-header">
+          <h3>My Recent Pledges</h3>
+          <a href="my-pledges.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Amount</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="pledges-table">
+            <tr>
+              <td colspan="3" class="text-center">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/user.js"></script>
+
+</body>
+</html>

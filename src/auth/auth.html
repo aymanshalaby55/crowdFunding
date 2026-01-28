@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register - CrowdFund</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Crowd<span style="color: white;">Fund</span></h1>
+        <p>Join our community of creators and backers</p>
+      </div>
+      
+      <div class="auth-body">
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <div class="auth-tab active" data-tab="login">Login</div>
+          <div class="auth-tab" data-tab="register">Register</div>
+        </div>
+
+        <!-- Alert Messages -->
+        <div id="auth-alert" class="hidden"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="login-email" class="form-input" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+          
+          <div class="auth-footer">
+            <p>Don't have an account? <a href="#" onclick="switchTab('register')">Register here</a></p>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" id="register-firstname" class="form-input" placeholder="Enter your first name" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" id="register-lastname" class="form-input" placeholder="Enter your last name" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="register-email" class="form-input" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="register-password" class="form-input" placeholder="Create a password (min 6 characters)" required minlength="6">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" id="register-confirm" class="form-input" placeholder="Confirm your password" required>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+          
+          <div class="auth-footer">
+            <p>Already have an account? <a href="#" onclick="switchTab('login')">Login here</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

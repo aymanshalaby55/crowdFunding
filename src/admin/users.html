@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users - CrowdFund Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        Crowd<span>Fund</span>
+        <small style="display:block;font-size:0.7rem;color:var(--primary);margin-top:0.25rem;">ADMIN</small>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="users.html" class="active">👥 Manage Users</a></li>
+        <li><a href="campaigns.html">📁 Manage Campaigns</a></li>
+        <li><a href="pledges.html">💰 View Pledges</a></li>
+        <li><a href="../index.html">🏠 View Site</a></li>
+        <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Manage Users</h1>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <input type="text" id="search-input" class="form-input" placeholder="Search by name or email...">
+        <select id="status-filter" class="form-select">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="banned">Banned</option>
+        </select>
+        <select id="role-filter" class="form-select">
+          <option value="">All Roles</option>
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+        </select>
+      </div>
+
+      <!-- Users Table -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3>All Users</h3>
+          <span id="user-count">0 users</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-table">
+            <tr>
+              <td colspan="6" class="text-center">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+
+</body>
+</html>

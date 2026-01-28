@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Campaign - CrowdFund</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        Crowd<span>Fund</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="my-campaigns.html">📁 My Campaigns</a></li>
+        <li><a href="create-campaign.html" class="active">➕ Create Campaign</a></li>
+        <li><a href="my-pledges.html">💰 My Pledges</a></li>
+        <li><a href="../index.html">🏠 Browse Campaigns</a></li>
+        <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Create New Campaign</h1>
+      </div>
+
+      <div class="card" style="max-width: 700px;">
+        <div class="card-body">
+          <form id="campaign-form">
+            <div class="form-group">
+              <label class="form-label">Campaign Title *</label>
+              <input type="text" id="title" class="form-input" placeholder="Give your campaign a catchy title" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Description *</label>
+              <textarea id="description" class="form-textarea" placeholder="Describe your campaign, what you're raising funds for, and why people should support you..." required style="min-height: 150px;"></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label">Funding Goal ($) *</label>
+                <input type="number" id="goal" class="form-input" placeholder="5000" min="100" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Deadline *</label>
+                <input type="date" id="deadline" class="form-input" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select id="category" class="form-select" required>
+                <option value="">Select a category</option>
+                <option value="technology">Technology</option>
+                <option value="art">Art & Design</option>
+                <option value="music">Music</option>
+                <option value="film">Film & Video</option>
+                <option value="games">Games</option>
+                <option value="food">Food & Craft</option>
+                <option value="publishing">Publishing</option>
+                <option value="community">Community</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Campaign Image</label>
+              <input type="file" id="image" class="form-input" accept="image/*">
+              <small style="color: var(--text-light);">Upload an image to make your campaign stand out (optional)</small>
+              <div id="image-preview" style="margin-top: 1rem; display: none;">
+                <img id="preview-img" style="max-width: 100%; max-height: 300px; border-radius: 8px;">
+              </div>
+            </div>
+
+            <div class="alert alert-warning">
+              <strong>Note:</strong> Your campaign will be reviewed by our team before it goes live. This usually takes 24-48 hours.
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+              <button type="submit" class="btn btn-primary btn-lg">Submit Campaign</button>
+              <a href="my-campaigns.html" class="btn btn-outline btn-lg">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/user.js"></script>
+  
+</body>
+</html>

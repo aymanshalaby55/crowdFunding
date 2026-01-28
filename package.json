@@ -1,0 +1,21 @@
+{
+  "name": "crowdfunding-platform",
+  "version": "1.0.0",
+  "description": "A crowdfunding platform built with HTML, CSS, JavaScript, and JSON Server",
+  "main": "index.js",
+  "scripts": {
+    "start": "json-server-auth database.json --port 3000",
+    "dev": "json-server-auth database.json --port 3000 --watch"
+  },
+  "keywords": [
+    "crowdfunding",
+    "json-server",
+    "javascript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "json-server": "^0.17.4",
+    "json-server-auth": "^2.1.0"
+  }
+}

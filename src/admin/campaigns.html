@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Campaigns - CrowdFund Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        Crowd<span>Fund</span>
+        <small style="display:block;font-size:0.7rem;color:var(--primary);margin-top:0.25rem;">ADMIN</small>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="users.html">👥 Manage Users</a></li>
+        <li><a href="campaigns.html" class="active">📁 Manage Campaigns</a></li>
+        <li><a href="pledges.html">💰 View Pledges</a></li>
+        <li><a href="../index.html">🏠 View Site</a></li>
+        <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Manage Campaigns</h1>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <input type="text" id="search-input" class="form-input" placeholder="Search campaigns...">
+        <select id="status-filter" class="form-select">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+        </select>
+        <select id="category-filter" class="form-select">
+          <option value="">All Categories</option>
+          <option value="technology">Technology</option>
+          <option value="art">Art & Design</option>
+          <option value="music">Music</option>
+          <option value="film">Film & Video</option>
+          <option value="games">Games</option>
+          <option value="food">Food & Craft</option>
+          <option value="publishing">Publishing</option>
+          <option value="community">Community</option>
+        </select>
+      </div>
+
+      <!-- Campaigns Table -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3>All Campaigns</h3>
+          <span id="campaign-count">0 campaigns</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Creator</th>
+              <th>Goal</th>
+              <th>Raised</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="campaigns-table">
+            <tr>
+              <td colspan="8" class="text-center">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Campaign Details Modal -->
+  <div id="details-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Campaign Details</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Details will be loaded here -->
+      </div>
+      <div class="modal-footer" id="modal-footer">
+        <!-- Actions will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script>
+ 
+  </script>
+</body>
+</html>

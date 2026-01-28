@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Campaigns - CrowdFund</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        Crowd<span>Fund</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="my-campaigns.html" class="active">📁 My Campaigns</a></li>
+        <li><a href="create-campaign.html">➕ Create Campaign</a></li>
+        <li><a href="my-pledges.html">💰 My Pledges</a></li>
+        <li><a href="../index.html">🏠 Browse Campaigns</a></li>
+        <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">My Campaigns</h1>
+        <a href="create-campaign.html" class="btn btn-primary">+ Create Campaign</a>
+      </div>
+
+      <!-- Campaigns Grid -->
+      <div id="campaigns-container" class="campaign-grid">
+        <!-- Campaigns will be loaded here -->
+      </div>
+
+      <div id="no-campaigns" class="text-center mt-3 hidden">
+        <p>You haven't created any campaigns yet.</p>
+        <a href="create-campaign.html" class="btn btn-primary mt-1">Create Your First Campaign</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Campaign Modal -->
+  <div id="edit-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Campaign</h3>
+        <button class="modal-close" onclick="closeEditModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-form">
+          <input type="hidden" id="edit-id">
+          
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" id="edit-title" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="edit-description" class="form-textarea" required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Deadline</label>
+            <input type="date" id="edit-deadline" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="edit-category" class="form-select" required>
+              <option value="technology">Technology</option>
+              <option value="art">Art & Design</option>
+              <option value="music">Music</option>
+              <option value="film">Film & Video</option>
+              <option value="games">Games</option>
+              <option value="food">Food & Craft</option>
+              <option value="publishing">Publishing</option>
+              <option value="community">Community</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Campaign Details Modal -->
+  <div id="details-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="details-title">Campaign Details</h3>
+        <button class="modal-close" onclick="closeDetailsModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="details-body">
+        <!-- Details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/user.js"></script>
+
+</body>
+</html>
